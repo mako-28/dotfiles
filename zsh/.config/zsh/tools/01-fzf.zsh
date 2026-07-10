@@ -40,7 +40,7 @@ FZF-EOF"
 }
 
 # git branch検索 (ユーザー名で色分け)
-function select-git-branch-friendly() {
+select-git-branch-friendly() {
   local user_name=$(git config user.name 2>/dev/null) # 関数内で取得し、エラーを抑制
   local fmt="\
 %(if:equals=$user_name)%(authorname)%(then)%(color:default)%(else)%(color:brightred)%(end)%(refname:short)|\
@@ -59,7 +59,7 @@ function select-git-branch-friendly() {
 zle -N select-git-branch-friendly # ZLEウィジェットとして登録
 
 # git commit検索
-function select-git-commit() {
+select-git-commit() {
   selected_commit=$(
     git log -n1000 --graph --color=always --format="%C(auto)%h%d %s %C(black)%C(bold)%cr" "$@" \
     | fzf-tmux -p 80% -m --ansi --no-sort --reverse --height=100% --preview-window=down --tiebreak=index --preview 'f() {
@@ -80,13 +80,13 @@ function select-git-commit() {
 }
 zle -N select-git-commit # ZLEウィジェットとして登録
 
-function select-git-commit-all() {
+select-git-commit-all() {
   select-git-commit "--all"
 }
 zle -N select-git-commit-all # ZLEウィジェットとして登録
 
 # ghqの一覧からリポジトリを選択して移動
-function ghq-fzf() {
+ghq-fzf() {
   # ghq list からディレクトリを選択
   local repo=$(ghq list --full-path | fzf-tmux -p 80% --query "$LBUFFER" --preview 'ls -F {}')
 
@@ -99,7 +99,4 @@ function ghq-fzf() {
   # ウィジェットとして呼び出した場合の再描画
   zle reset-prompt
 }
-
-# Ctrl+g に割り当てる設定
 zle -N ghq-fzf
-bindkey '^gg' ghq-fzf
