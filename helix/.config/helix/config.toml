@@ -42,5 +42,7 @@ C-y = [
   ':open %sh{cat /tmp/unique-file}',
   ':redraw',
 ]
-# 「space + x」で定型コマンドを即座に裏で実行する
-"space" = { x = ":run-shell-command screenshot-exporter --base-dir $(dirname $(realpath '%{buffer_name}'))/\n" }
+
+[keys.normal.space.x]
+s = ":run-shell-command screenshot-exporter --base-dir $(dirname $(realpath '%{buffer_name}'))/\n"
+p = ":run-shell-command mo $(realpath '%{buffer_name}') -p 16275"
