@@ -8,16 +8,21 @@ Personal dotfiles managed with **GNU Stow**. Each top-level directory is a Stow 
 
 ## Deploying changes
 
-There is no install script. Symlinks are created/refreshed with `stow` from the repo root:
+There is no install script. Symlinks are created/refreshed with `stow` from the repo root. **`-t ~` is required**: this repo is not directly under `$HOME`, so stow's default target (the parent of the stow dir, i.e. `~/src/github.com/mako-28/`) is wrong.
 
 ```sh
-stow zsh        # link a single package into $HOME
-stow */         # link all packages
-stow -D zsh     # remove (unlink) a package
-stow -R zsh     # restow (relink) after adding/removing files in a package
+stow -t ~ zsh        # link a single package into $HOME
+stow -t ~ */         # link all packages
+stow -D -t ~ zsh     # remove (unlink) a package
+stow -R -t ~ zsh     # restow (relink) after adding/removing files in a package
+stow -n -v -t ~ zsh  # dry-run: print what would change, modify nothing
 ```
 
-Editing a file in this repo edits the live config through the symlink — no copy step. Adding a *new* file to an already-stowed package requires `stow -R <pkg>` so the new path gets linked.
+Run the dry-run first when stowing something new. Stow refuses to overwrite an existing *real* file (it errors with `neither a link nor a directory`), so migrating a file that already exists at the target means moving the original aside first.
+
+Stow links at the *file* level for paths that already exist as real directories, so stowing into `~/.claude/` or `~/.config/opencode/` — which hold tool-generated state — creates only the individual symlinks and leaves everything else untouched.
+
+Editing a file in this repo edits the live config through the symlink — no copy step. Adding a *new* file to an already-stowed package requires `stow -R -t ~ <pkg>` so the new path gets linked.
 
 Package installs are tracked in `brew-list` (formulae) and `brew-cask-list` (casks); these are plain manifests, not lockfiles.
 
@@ -38,6 +43,27 @@ Package installs are tracked in `brew-list` (formulae) and `brew-cask-list` (cas
 4. `keybinds.zsh`
 
 Tool fragments use a **numeric prefix to control load order** (`00-` first, `21-` last) — e.g. `00-homebrew.zsh` must set up Homebrew before later fragments that depend on PATH. Each fragment guards on the tool's presence (`if command -v <tool>`), so the same config works on machines missing a given tool. When adding a tool, create a new `NN-<tool>.zsh` and pick the prefix by dependency order.
+
+## Agent instruction files (`agents` package)
+
+The `agents` package holds the **global** instruction files read by coding agents:
+
+| File | Read by |
+|------|---------|
+| `agents/.claude/CLAUDE.md` | Claude Code |
+| `agents/.config/opencode/AGENTS.md` | opencode |
+
+**The shared portion is duplicated verbatim between the two files on purpose. Do not "fix" this by keeping a single file and symlinking both paths.** Each tool needs its own tool-specific content (`CLAUDE.md` carries Compact Instructions and the Web Search workaround; opencode has no equivalent), so a single shared body does not fit. Duplication is the accepted cost: it makes drift visible in `git diff`, which is what these files are in the repo for. Before this package existed, both files lived outside version control and silently diverged.
+
+When editing either file, apply changes to the shared portion of **both**, and verify they still match:
+
+```sh
+diff <(head -27 agents/.claude/CLAUDE.md) agents/.config/opencode/AGENTS.md
+```
+
+opencode also falls back to `~/.claude/CLAUDE.md` when `~/.config/opencode/AGENTS.md` is absent, so the second file is not strictly required — but it is linked explicitly so the dependency is not invisible.
+
+Skill definitions live in the separate `skills` package (`skills/.config/agents/skills/<name>/SKILL.md`), symlinked in via `~/.config/agents/skills`. Every `SKILL.md` **must** start with YAML frontmatter containing `name` (matching its directory name) and `description`; a file without it is silently never loaded.
 
 ## Git
 
