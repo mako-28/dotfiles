@@ -55,11 +55,14 @@ The `agents` package holds the **global** instruction files read by coding agent
 
 **The shared portion is duplicated verbatim between the two files on purpose. Do not "fix" this by keeping a single file and symlinking both paths.** Each tool needs its own tool-specific content (`CLAUDE.md` carries Compact Instructions and the Web Search workaround; opencode has no equivalent), so a single shared body does not fit. Duplication is the accepted cost: it makes drift visible in `git diff`, which is what these files are in the repo for. Before this package existed, both files lived outside version control and silently diverged.
 
-When editing either file, apply changes to the shared portion of **both**, and verify they still match:
+When editing either file, apply changes to the shared portion of **both**, and verify they still match. The shared portion ends at a `<!-- END COMMON -->` marker, so this check does not break when the shared portion grows:
 
 ```sh
-diff <(head -27 agents/.claude/CLAUDE.md) agents/.config/opencode/AGENTS.md
+diff <(sed -n '1,/^<!-- END COMMON -->$/p' agents/.claude/CLAUDE.md) \
+     <(sed -n '1,/^<!-- END COMMON -->$/p' agents/.config/opencode/AGENTS.md)
 ```
+
+Keep the marker in both files. An earlier version of this check hardcoded a line count, which silently became a false positive the first time a line was added.
 
 opencode also falls back to `~/.claude/CLAUDE.md` when `~/.config/opencode/AGENTS.md` is absent, so the second file is not strictly required — but it is linked explicitly so the dependency is not invisible.
 
