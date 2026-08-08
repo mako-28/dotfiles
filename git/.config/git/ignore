@@ -29,3 +29,6 @@ Temporary Items
 
 # claude code
 **/.claude/settings.local.json
+
+# git-wt
+/.worktrees/
