@@ -91,6 +91,7 @@
   sort = version:refname
 [wt] # git-wt
   basedir = ".worktrees"
+  hook = "m=$(git worktree list --porcelain | sed -n \"1s/^worktree //p\"); if [ -d \"$m/.log\" ] && [ ! -e .log ] && [ ! -L .log ]; then ln -s \"$m/.log\" .log; fi"
 
 # 個別config
 [include]
