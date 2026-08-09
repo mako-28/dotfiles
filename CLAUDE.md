@@ -66,7 +66,21 @@ Keep the marker in both files. An earlier version of this check hardcoded a line
 
 opencode also falls back to `~/.claude/CLAUDE.md` when `~/.config/opencode/AGENTS.md` is absent, so the second file is not strictly required — but it is linked explicitly so the dependency is not invisible.
 
-Skill definitions live in the separate `skills` package (`skills/.config/agents/skills/<name>/SKILL.md`), symlinked in via `~/.config/agents/skills`. Every `SKILL.md` **must** start with YAML frontmatter containing `name` (matching its directory name) and `description`; a file without it is silently never loaded.
+Skill definitions live in the separate `skills` package. Unlike every other package, `skills` is **not** deployed with stow — see "Skill package (`skills`)" below for why and how.
+
+## Skill package (`skills`)
+
+Skills live flat at `skills/<name>/SKILL.md`. Every `SKILL.md` **must** start with YAML frontmatter containing `name` (matching its directory name) and `description`; a file without it is silently never loaded.
+
+Deployment target convention for skills is `~/.agents/skills/<name>` (read by multiple tools) and `~/.claude/skills/<name>` (Claude Code).
+
+This package is deployed with `skills/link.sh`, not `stow`, because both target directories already contain skills installed by other means (e.g. `crit`, `crit-cli` under `~/.agents/skills`) that stow's directory-level linking would conflict with. The script links each `skills/<name>` directory individually into both targets, skips paths already linked correctly (idempotent), and refuses to touch a target that isn't a symlink to this repo (existing real directory/file) or that already points elsewhere — it reports these as conflicts and exits non-zero rather than overwriting them.
+
+Run it after adding/removing a skill directory:
+
+```sh
+skills/link.sh
+```
 
 ## Git
 
@@ -74,5 +88,5 @@ Skill definitions live in the separate `skills` package (`skills/.config/agents/
 - `git new <branch>` / `git up` / `git current` resolve the default branch from `origin/HEAD` dynamically (not hardcoded `main`/`master`).
 - `git save` / `wip` / `wipe` are checkpoint commits; `save` uses `--no-verify`.
 - `git wt` is **git-wt** (`k1low/tap/git-wt`), a worktree manager. Worktrees are created under `.worktrees/` (set via `[wt] basedir`). The zsh wrapper in `tools/20-git-wt.zsh` overrides the `git` function to `cd` into a new worktree after `git wt <branch>` (controlled by `wt.nocd` config). Do not edit worktree files from the parent checkout — operate inside each worktree directly (see `.worktrees/README.md`).
-- `[wt] hook` symlinks a new worktree's `.log` to the main worktree's `.log`, so agent work logs stay in one place and survive worktree deletion (see the `work-log` skill). It only runs at *creation* time, so worktrees made with plain `git worktree add` need the link created manually — the skill documents that fallback. Two things in the hook are load-bearing and must not be "simplified": it uses an `if` statement rather than `&&` chaining, because a non-zero hook exit makes `git wt` itself fail — with `&&` every repo *without* a `.log` would break; and it tests `[ ! -L ]` alongside `[ ! -e ]`, because `-e` follows the link and so cannot see a broken symlink. `.gitignore` deliberately says `.log` without a trailing slash: `.log/` matches only directories and would leave the symlink showing up as untracked.
+- `[wt] hook` symlinks a new worktree's `.log` to the main worktree's `.log`, so agent work logs stay in one place and survive worktree deletion. It only runs at *creation* time, so worktrees made with plain `git worktree add` need the link created manually: `ln -s "$(git worktree list --porcelain | sed -n '1s/^worktree //p')/.log" .log`. Two things in the hook are load-bearing and must not be "simplified": it uses an `if` statement rather than `&&` chaining, because a non-zero hook exit makes `git wt` itself fail — with `&&` every repo *without* a `.log` would break; and it tests `[ ! -L ]` alongside `[ ! -e ]`, because `-e` follows the link and so cannot see a broken symlink. `.gitignore` deliberately says `.log` without a trailing slash: `.log/` matches only directories and would leave the symlink showing up as untracked.
 - difftastic integration: `git dl` / `ds` / `dd` use `difft` as the external diff.
