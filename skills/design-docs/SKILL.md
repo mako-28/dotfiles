@@ -258,5 +258,4 @@ note をそのままコピーしない。
 ## 関連スキル
 
 - コードコメントに何を書くか（Why not） → `coding-rules`
-- 作業中の検討ログ・計画（`.log/`） → `work-log`
 - コミットログの Why → `git-commit`
