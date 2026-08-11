@@ -6,6 +6,18 @@
 - 個別リポジトリの `AGENTS.md` / `CLAUDE.md` に固有ルールがある場合は、
   競合時にそちらを優先する。
 
+- 一時的なファイルを書くときは `/tmp` ではなく `.tmp/` ディレクトリーを使用する。
+  なかったら作る。
+
+## Working Documents
+
+Store all working documents created during development under `.log/` at the project root. This includes plans, design notes, specifications, investigation results, implementation notes, and similar artifacts.
+
+* You may freely create subdirectories under `.log/` as needed.
+* Do not create or copy files under `docs/` without explicit user approval.
+* If you believe a working document should be published under `docs/`, create it under `.log/` first, then ask the user for approval before copying or moving it to `docs/`.
+* Never treat an instruction to "write a plan", "create a specification", "document the design", or similar as permission to write under `docs/`.
+
 ## 表記のルール
 
 出力・コメント・文書のすべてに適用する。
