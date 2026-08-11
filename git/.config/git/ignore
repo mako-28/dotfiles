@@ -32,3 +32,10 @@ Temporary Items
 
 # git-wt
 /.worktrees/
+
+# superpowers skills
+.superpowers/
+
+# coding agents
+.log/
+.tmp/
