@@ -5,6 +5,7 @@
   pager = "less -r"
   fsmonitor = false
   ignorecase = false
+  quotePath = false
 [commit]
   verbose = true
 [alias]
