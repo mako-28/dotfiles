@@ -6,6 +6,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Personal dotfiles managed with **GNU Stow**. Each top-level directory is a Stow *package* whose internal tree mirrors the target layout under `$HOME`. For example `zsh/.zshrc` symlinks to `~/.zshrc`, and `helix/.config/helix/config.toml` symlinks to `~/.config/helix/config.toml`.
 
+Treat normal requests as changes to files under `agents/`. Unless the user explicitly specifies otherwise, the root `CLAUDE.md` is out of scope.
+
 ## Deploying changes
 
 There is no install script. Symlinks are created/refreshed with `stow` from the repo root. **`-t ~` is required**: this repo is not directly under `$HOME`, so stow's default target (the parent of the stow dir, i.e. `~/src/github.com/mako-28/`) is wrong.
