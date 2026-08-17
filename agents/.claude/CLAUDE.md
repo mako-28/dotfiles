@@ -21,6 +21,14 @@ Store all working documents created during development under `.log/` at the proj
 * If you believe a working document should be published under `docs/`, create it under `.log/` first, then ask the user for approval before copying or moving it to `docs/`.
 * Never treat an instruction to "write a plan", "create a specification", "document the design", or similar as permission to write under `docs/`.
 
+## 大きな変更の分割
+
+承認済みの spec/設計から実装計画（writing-plans）に進む前に、その変更が
+1 つの pull request として無理なくレビュー・マージできる規模かを確認する。
+大きくなりそうなら、writing-plans の前に decomposing-deliveries スキルで
+PR 単位の delivery に分割する。分割後は最初の 1 delivery についてのみ
+writing-plans を実行し、その delivery がマージされてから次の delivery へ進む。
+
 ## 表記のルール
 
 出力・コメント・文書のすべてに適用する。
