@@ -12,7 +12,7 @@ export LANG="ja_JP.UTF-8"
 
 # 補完設定
 autoload -Uz compinit
-compinit -u -C -d "${XDG_CACHE_HOME}/zsh/.zcompdump"
+compinit -u -C -d "${XDG_CACHE_HOME}/zsh/zcompdump"
 zstyle ':completion:*' matcher-list 'm:{a-z}={A-Z}' # 小文字でも大文字ディレクトリを補完
 
 # 履歴設定
