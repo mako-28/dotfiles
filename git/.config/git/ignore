@@ -37,7 +37,7 @@ Temporary Items
 .superpowers/
 
 # coding agents
-.log/
+.log
 .tmp/
 
 **/.claude/.cc-writes/
