@@ -1,4 +1,4 @@
-# コーディング・ワークフロー共通ルール
+# 共通ルール
 
 プロジェクト横断の共通ルール。作業に着手する前に、状況に該当する**スキル**の
 本文を読んでから進める（該当するものは必ず読む。常時展開はせず、直前に読み込む）。
@@ -12,14 +12,15 @@
 - 一時的なファイルを書くときは `/tmp` ではなく `.tmp/` ディレクトリーを使用する。
   なかったら作る。
 
-## Working Documents
+## 作業文書
 
-Store all working documents created during development under `.log/` at the project root. This includes plans, design notes, specifications, investigation results, implementation notes, and similar artifacts.
+開発中に作成する作業文書は、計画、設計メモ、仕様、調査結果、実装メモなどを含め、
+プロジェクトルートの `.log/` 配下に保管する。
 
-* You may freely create subdirectories under `.log/` as needed.
-* Do not create or copy files under `docs/` without explicit user approval.
-* If you believe a working document should be published under `docs/`, create it under `.log/` first, then ask the user for approval before copying or moving it to `docs/`.
-* Never treat an instruction to "write a plan", "create a specification", "document the design", or similar as permission to write under `docs/`.
+* 作業文書を保存するときは、`.log/` の下にサブディレクトリを作成する。例: `.log/yyyymmdd-[topic-title]`
+* ユーザーの明示的な承認なしに、`docs/` 配下へファイルを作成またはコピーしない。
+* 作業文書を `docs/` に公開すべきだと考えた場合は、まず `.log/` に作成し、`docs/` へのコピーまたは移動の前にユーザーの承認を得る。
+* 「計画を書く」「仕様を作成する」「設計を文書化する」などの指示は、`docs/` 配下への作成許可とは見なさない。
 
 ## 大きな変更の分割
 
