@@ -1,6 +1,7 @@
 git-worktree-wrapper() {
   local option=${1:-}
-  local selected=$(git wt | tail -n +2 | fzf-tmux -p 80% | awk '{print $(NF-1)}')
+  local top=$(dirname $(git rev-parse --path-format=absolute --git-common-dir))
+  local selected=$(git wt | sed -e "s%${top}%/%" -e 's%//%/%' -e 's%/ %/%' | tail -n +2 | fzf-tmux -p 80% | awk '{print $(NF-1)}')
   
   if [ -n "${selected:-}" ]; then
     git wt ${option} "${selected}"
