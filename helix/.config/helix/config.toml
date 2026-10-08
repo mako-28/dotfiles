@@ -6,9 +6,13 @@ cursorline = true
 color-modes = true
 auto-save = true
 mouse = true
+rainbow-brackets = true
 
 [editor.file-picker]
 hidden = false
+
+[editor.file-explorer]
+follow-symlinks = true
 
 [editor.statusline]
 left = ["mode", "spinner", "version-control", "spacer", "separator", "file-name", "read-only-indicator", "file-modification-indicator"]
