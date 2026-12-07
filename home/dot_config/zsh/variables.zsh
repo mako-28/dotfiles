@@ -17,3 +17,6 @@ export PATH="${HOME}/.local/bin:${PATH}"
 # go
 export GOPATH="${HOME}/.local/share/go"
 export GOBIN="${HOME}/.local/bin"
+
+# pi
+export PI_CODING_AGENT_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/pi"
